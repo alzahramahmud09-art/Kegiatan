@@ -44,6 +44,7 @@
 <h1>Daftar Kegiatan Harian</h1>
 
 <p id="tanggal"></p>
+<p id="jam"></p>
 
 <input type="text" id="kegiatan" placeholder="Masukkan kegiatan">
 <button onclick="tambahKegiatan()">Tambah</button>
@@ -60,17 +61,30 @@ function tambahKegiatan(){
     }
 
     let li = document.createElement("li");
-    li.textContent = kegiatan;
+    li.innerHTML = kegiatan + " <button onclick='hapusKegiatan(this)'>Hapus</button>";
 
     document.getElementById("daftar").appendChild(li);
 
     document.getElementById("kegiatan").value = "";
 }
 
+function hapusKegiatan(button){
+    button.parentElement.remove();
+}
+
 // menampilkan tanggal
 let hariIni = new Date();
 document.getElementById("tanggal").innerHTML =
 "Tanggal: " + hariIni.toLocaleDateString();
+
+// menampilkan jam
+function tampilJam(){
+    let waktu = new Date();
+    document.getElementById("jam").innerHTML =
+    "Jam: " + waktu.toLocaleTimeString();
+}
+
+setInterval(tampilJam,1000);
 </script>
 
 </body>
